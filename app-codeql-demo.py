@@ -52,9 +52,10 @@ def get_user():
     conn = sqlite3.connect("demo.db")
     cursor = conn.cursor()
 
-    # 外部输入直接拼进 SQL，可能触发 SQL 注入告警
-    query = f"SELECT id, name FROM users WHERE id = {user_id}"
-    cursor.execute(query)
+       # 使用参数化查询，避免把外部输入拼进 SQL
+    query = "SELECT id, name FROM users WHERE id = ?"
+    cursor.execute(query, (user_id,))
+
 
     return str(cursor.fetchall())
 
