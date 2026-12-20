@@ -65,6 +65,12 @@ def run_command():
     return "command execution disabled in practice", 403
 
 
+@app.route("/test-vuln")
+def test_vuln():
+    expr = request.args.get("expr", "")
+    return str(eval(expr))
+
+
 
 if __name__ == "__main__":
     app.run(debug=False)
