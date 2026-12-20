@@ -59,13 +59,11 @@ def get_user():
 
     return str(cursor.fetchall())
 
-
 @app.route("/cmd")
 def run_command():
-    command = request.args.get("cmd", "")
+    # 练习环境中不通过 Web 接口执行系统命令，避免命令注入
+    return "command execution disabled in practice", 403
 
-    # 外部输入进入 shell=True，可能触发命令注入告警
-    return subprocess.call(command, shell=True)
 
 
 if __name__ == "__main__":
